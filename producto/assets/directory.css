@@ -1,10 +1,5 @@
-@font-face{font-family:'Sora';font-weight:700;font-display:swap;src:url(/assets/fonts/sora-700.woff2) format('woff2')}
-@font-face{font-family:'Sora';font-weight:800;font-display:swap;src:url(/assets/fonts/sora-800.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-400.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-600.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-700.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:600;font-display:swap;src:url(/assets/fonts/jetbrains-mono-600.woff2) format('woff2')}
-:root{--bg:#05060B;--panel:rgba(255,255,255,.025);--card:#0A0B12;--line:rgba(255,255,255,.085);--line2:rgba(255,255,255,.16);--ink:#F1F3FA;--ink2:#AEB4CC;--muted:#8A91AD;--iris:#A894FF;--cyan:#25D8EE;--lime:#8CF56B;--grad:linear-gradient(100deg,#8B6BFF 0%,#5C8CFF 42%,#25D8EE 100%);--display:'Sora',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--gut:clamp(16px,4vw,44px)}
+:root{--bg:#05060B;--panel:rgba(255,255,255,.025);--card:#0A0B12;--line:rgba(255,255,255,.085);--line2:rgba(255,255,255,.16);--ink:#F1F3FA;--ink2:#AEB4CC;--muted:#8A91AD;--iris:#A894FF;--cyan:#25D8EE;--lime:#8CF56B;--grad:linear-gradient(100deg,#8B6BFF 0%,#5C8CFF 42%,#25D8EE 100%);--display:'Geist',system-ui,sans-serif;--body:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--gut:clamp(16px,4vw,44px)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}

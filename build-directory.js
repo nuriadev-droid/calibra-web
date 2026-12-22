@@ -52,18 +52,19 @@ function page({ title, description, canonical, body, jsonLd }) {
 <meta property="og:image" content="${DOMAIN}/assets/og-product.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/marca/calibra-isotipo-gradient.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <link rel="stylesheet" href="/assets/directory.css">
+<link rel="stylesheet" href="/assets/skin.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap nav">
-<a class="brand" href="/" aria-label="Calibra home"><img src="/marca/calibra-isotipo-gradient.svg" alt="" width="28" height="28"><img src="/marca/calibra-wordmark-light.svg" alt="calibra" width="88" height="22"></a>
+<a class="brand" href="/" aria-label="Calibra home"><img src="/marca/calibra-lockup-gradient.svg" alt="calibra" width="116" height="24"></a>
 <nav class="links" aria-label="Main"><a href="/#product">Product</a><a href="/integrations/">Integrations</a><a href="/templates/">Templates</a><a href="/#pricing">Pricing</a><a href="/partners/">Partners</a></nav>
 <div class="nav-cta"><a class="login" href="${APP}/sign-in">Log in</a><a class="btn btn-pri" href="${APP}/sign-up">Start free</a></div>
 </div></header>
-<main id="main">
+<main id="main" class="paper">
 ${body}
 <section class="final"><div class="wrap">
 <h2>Describe your first process. <span class="grad">Watch it run today.</span></h2>
@@ -71,7 +72,7 @@ ${body}
 <div class="ctas"><a class="btn btn-pri btn-lg" href="${APP}/sign-up">Start free</a><a class="btn btn-sec btn-lg" href="/#pricing">See pricing</a></div>
 </div></section>
 </main>
-<footer><div class="wrap foot">
+<footer><div class="wrap footword" aria-hidden="true"><svg viewBox="0 0 5924 770"><text x="0" y="760" textLength="5924" lengthAdjust="spacingAndGlyphs" style="font-family:Michroma, Arial, sans-serif;font-size:1000px;fill:#F5F7F8">CALIBRA</text></svg></div><div class="wrap foot">
 <span>© 2026 Calibra · Servers in the EU · Frankfurt</span>
 <span><a href="/">Home</a><a href="/integrations/">Integrations</a><a href="/templates/">Templates</a><a href="/#pricing">Pricing</a><a href="${APP}/trust">Trust center</a><a href="${APP}/legal/privacidad">Privacy</a></span>
 </div></footer>
@@ -139,7 +140,7 @@ function integrationPage(p, ctx) {
 <div class="chips">${cats.map((c) => `<a class="chip" href="/integrations/#${encodeURIComponent(c)}">${h(c)}</a>`).join('')}<span class="chip ghost">${p.triggers.length} triggers · ${p.actions.length} actions</span></div></div></div>
 <div class="ctas"><a class="btn btn-pri btn-lg" href="${APP}/sign-up">Connect ${h(p.displayName)} free</a><a class="btn btn-sec btn-lg" href="#what">See what you can automate</a></div>
 </div></section>
-<div class="wrap int-grid" id="what">
+<div class="wrap lt int-grid" id="what">
 <div class="col-main">
 ${prompt ? `<section class="block ai"><div class="block-hd"><h2>Build it by describing it</h2><span>Type a sentence like this and the copilot builds, validates and simulates the workflow.</span></div>
 <div class="prompt">${h(prompt)}</div>
@@ -179,7 +180,7 @@ function integrationsIndex(ctx) {
 <input id="q" type="search" placeholder="Search ${ctx.integrations.length.toLocaleString('en-US')} apps" aria-label="Search apps" autocomplete="off"></div>
 <div class="filters" role="group" aria-label="Categories"><button type="button" class="chip on" data-cat="">All</button>${groups.map(([c, n]) => `<button type="button" class="chip" data-cat="${h(c)}">${h(c)} <em>${n}</em></button>`).join('')}</div>
 </div></section>
-<div class="wrap"><p class="count" id="count" aria-live="polite"></p>
+<div class="wrap lt"><p class="count" id="count" aria-live="polite"></p>
 <div class="app-grid" id="apps">${ctx.integrations.map(appCard).join('\n')}</div>
 <p class="empty" id="empty" hidden>No app matches that search. You can still connect it: <a href="${APP}/sign-up">call any API or MCP server from Calibra</a>.</p></div>`;
   return page({
@@ -201,7 +202,7 @@ function templatePage(t, ctx) {
 <div class="chips">${(t.categories || []).map((c) => `<span class="chip">${h(c)}</span>`).join('')}${t.sector && SECTOR_LABELS[t.sector] ? `<span class="chip ghost">${h(SECTOR_LABELS[t.sector])}</span>` : ''}</div></div>
 <div class="ctas"><a class="btn btn-pri btn-lg" href="${APP}/templates/${encodeURIComponent(t.id)}">Use this template free</a><a class="btn btn-sec btn-lg" href="/templates/">Browse all templates</a></div>
 </div></section>
-<div class="wrap int-grid">
+<div class="wrap lt int-grid">
 <div class="col-main">
 <section class="block"><div class="block-hd"><h2>How it works</h2></div><p class="prose">${h(sentence(t.description))}</p>
 <ul class="mini"><li>Simulate it before it goes live</li><li>Adjust any step in the visual editor</li><li>One credit per run</li></ul></section>
@@ -225,7 +226,7 @@ function templatesIndex(ctx) {
 <p class="lead">Install a template, connect your apps and switch it on. Or describe what you need and the AI copilot builds it for you.</p>
 <div class="filters" role="group" aria-label="Sectors"><button type="button" class="chip on" data-sector="">All</button>${sectors.map(([k, v, n]) => `<button type="button" class="chip" data-sector="${h(k)}">${h(v)} <em>${n}</em></button>`).join('')}</div>
 </div></section>
-<div class="wrap"><div class="tpl-grid" id="tpls">${ctx.templates.map((t) => tplCard(t, ctx.bySlug)).join('\n')}</div></div>`;
+<div class="wrap lt"><div class="tpl-grid" id="tpls">${ctx.templates.map((t) => tplCard(t, ctx.bySlug)).join('\n')}</div></div>`;
   return page({
     title: `${ctx.templates.length} free automation templates and AI employees | Calibra`,
     description: `Browse ${ctx.templates.length} free workflow templates for sales, support, e-commerce, invoicing, HR and more. Install in one click and switch on.`,
