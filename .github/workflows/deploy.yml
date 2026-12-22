@@ -27,7 +27,7 @@ jobs:
       - name: Paginas de servicios para el modo puente
         run: |
           git clone --depth 1 https://github.com/innovare-genetics/calibra-studio.git /tmp/studio
-          node /tmp/studio/build-static.js --dominio https://studio.calibraautomation.com
+          node /tmp/studio/build-static.js --dominio https://www.calibraautomation.com
       - name: Generar la web de producto
         run: STUDIO_DIST=/tmp/studio/dist node build-site.js
       - uses: actions/upload-pages-artifact@v3

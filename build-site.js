@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-/* Calibra — web de producto (calibraautomation.com)
+/* Calibra — web de producto (platform.calibraautomation.com)
    Copia producto/ y marca/ a dist/ y crea una página de redirección por cada
-   URL antigua de la web de servicios, que ahora vive en studio.calibraautomation.com.
+   URL antigua de la web de servicios, que ahora vive en www.calibraautomation.com.
    Uso: node build-site.js */
 const fs = require('fs');
 const path = require('path');
 const SRC = __dirname, OUT = path.join(SRC, 'dist');
-const DOMAIN = 'https://calibraautomation.com';
-const STUDIO = 'https://studio.calibraautomation.com';
+const DOMAIN = 'https://platform.calibraautomation.com';
+const STUDIO = 'https://www.calibraautomation.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const { buildDirectory } = require('./build-directory.js');
 
@@ -28,7 +28,7 @@ const stub = to => `<!doctype html>
 </body></html>
 `;
 const routes = fs.readFileSync(path.join(SRC, 'redirects.txt'), 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
-/* Modo puente: mientras studio.calibraautomation.com no resuelve, las URLs antiguas siguen
+/* Modo puente: mientras www.calibraautomation.com no resuelve, las URLs antiguas siguen
    sirviendo las páginas de servicios (generadas desde el repo calibra-studio, con canonical
    ya apuntando a studio). Cuando existe el archivo `studio-live`, pasan a ser redirecciones. */
 const STUDIO_DIST = process.env.STUDIO_DIST;
@@ -91,8 +91,8 @@ fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Calibra
 - AI: included AI or your own key with no markup, agents with app and MCP tools, use Calibra from Claude or other MCP assistants; money-moving actions never run from AI assistants or agents
 - Agencies: white label, client workspaces with credit budgets, private team templates with install links, cost tags, partner program (40% recurring for 12 months, up to 50%)
 - Trust center: https://app.calibraautomation.com/trust
-- Integrations directory (one page per app with its triggers and actions): https://calibraautomation.com/integrations/
-- Templates directory: https://calibraautomation.com/templates/
+- Integrations directory (one page per app with its triggers and actions): https://platform.calibraautomation.com/integrations/
+- Templates directory: https://platform.calibraautomation.com/templates/
 
 ## Pricing (USD, excl. taxes; customers in Europe can pay in EUR)
 
@@ -110,6 +110,6 @@ Calibra Studio (in Spanish): ${STUDIO}/
 
 Contact: info@calibraautomation.com
 `);
-fs.writeFileSync(path.join(OUT, 'CNAME'), 'calibraautomation.com\n');
+fs.writeFileSync(path.join(OUT, 'CNAME'), 'platform.calibraautomation.com\n');
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log(`web de producto en ./dist · ${LIVE ? routes.length + ' redirecciones a ' + STUDIO : 'modo puente'}`);

@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const APP = 'https://app.calibraautomation.com';
-const DOMAIN = 'https://calibraautomation.com';
+const DOMAIN = 'https://platform.calibraautomation.com';
 
 const CATEGORY_LABELS = {
   ARTIFICIAL_INTELLIGENCE: 'AI', UNIVERSAL_AI: 'AI', MARKETING: 'Marketing', PRODUCTIVITY: 'Productivity',
