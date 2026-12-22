@@ -4,6 +4,7 @@
    Called from build-site.js; returns the list of URLs for the sitemap. */
 const fs = require('fs');
 const path = require('path');
+const LEGAL = require('./legal.js');
 
 const APP = 'https://app.calibraautomation.com';
 const DOMAIN = 'https://platform.calibraautomation.com';
@@ -73,10 +74,11 @@ ${body}
 </div></section>
 </main>
 <footer><div class="wrap footword" aria-hidden="true"><svg viewBox="0 0 5924 770"><text x="0" y="760" textLength="5924" lengthAdjust="spacingAndGlyphs" style="font-family:Michroma, Arial, sans-serif;font-size:1000px;fill:#F5F7F8">CALIBRA</text></svg></div><div class="wrap foot">
-<span>© 2026 Calibra · Servers in the EU · Frankfurt</span>
-<span><a href="/">Home</a><a href="/integrations/">Integrations</a><a href="/templates/">Templates</a><a href="/#pricing">Pricing</a><a href="${APP}/trust">Trust center</a><a href="${APP}/legal/privacidad">Privacy</a></span>
+<span class="legal-id">© 2026 EIC CALIBRA, S.L.U. · Tax ID (NIF) B32616872 · Calle Azafranal 17, 37001 Salamanca, Spain · Servers in the EU · Frankfurt</span>
+<span><a href="/">Home</a><a href="/integrations/">Integrations</a><a href="/templates/">Templates</a><a href="/#pricing">Pricing</a><a href="${APP}/trust">Trust center</a><a href="/legal-notice/">Legal notice</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a></span>
 </div></footer>
 <script src="/assets/directory.js" defer></script>
+<script src="/assets/cookie-notice.js" defer></script>
 <script src="/assets/affiliate-tracking.js" defer></script>
 </body>
 </html>
@@ -244,6 +246,13 @@ function buildDirectory({ src, out }) {
   for (const p of integrations) { const { slug, html } = integrationPage(p, ctx); write(`integrations/${slug}`, html); urls.push(`${DOMAIN}/integrations/${slug}/`); }
   write('templates', templatesIndex(ctx));
   for (const t of templates) { const { slug, html } = templatePage(t, ctx); write(`templates/${slug}`, html); urls.push(`${DOMAIN}/templates/${slug}/`); }
+  for (const d of LEGAL) {
+    write(d.slug, page({
+      title: `${d.title} | Calibra`, description: d.description, canonical: `${DOMAIN}/${d.slug}/`,
+      body: `<section class="hero-int"><div class="wrap"><h1>${d.title}</h1><p class="lead">Last updated: December 22, 2026</p></div></section>\n<div class="wrap lt legal-doc">${d.html}</div>`,
+    }));
+    urls.push(`${DOMAIN}/${d.slug}/`);
+  }
   return urls;
 }
 

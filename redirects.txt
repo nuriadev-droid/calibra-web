@@ -30,7 +30,6 @@ comparativas/agencia-vs-equipo-interno/
 comparativas/
 comparativas/n8n-vs-zapier/
 comparativas/rpa-vs-ia/
-cookies/
 privacidad/
 faq/
 metodo/
